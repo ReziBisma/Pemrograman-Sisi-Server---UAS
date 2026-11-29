@@ -23,8 +23,8 @@ class ObatController extends Controller
         $query = Obat::query()
             ->when($request->query('search'), function ($q, $cari) {
                 $q->where(function ($q) use ($cari) {
-                    $q->where('nama_obat', 'like', "%{$cari}%")
-                      ->orWhere('kemasan', 'like', "%{$cari}%");
+                    $q->where('nama_obat', $this->like(), "%{$cari}%")
+                      ->orWhere('kemasan', $this->like(), "%{$cari}%");
                 });
             })
             ->when($request->query('harga_min'), fn ($q, $nilai) => $q->where('harga', '>=', (int) $nilai))

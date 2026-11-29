@@ -14,8 +14,8 @@ class PoliController extends Controller
         $query = Poli::query()
             ->when($request->query('search'), function ($q, $cari) {
                 $q->where(function ($q) use ($cari) {
-                    $q->where('nama_poli', 'like', "%{$cari}%")
-                      ->orWhere('keterangan', 'like', "%{$cari}%");
+                    $q->where('nama_poli', $this->like(), "%{$cari}%")
+                      ->orWhere('keterangan', $this->like(), "%{$cari}%");
                 });
             })
             ->orderBy('nama_poli');

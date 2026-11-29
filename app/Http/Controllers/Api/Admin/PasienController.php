@@ -20,10 +20,10 @@ class PasienController extends Controller
         $query = User::where('role', 'pasien')
             ->when($request->query('search'), function ($q, $cari) {
                 $q->where(function ($q) use ($cari) {
-                    $q->where('nama', 'like', "%{$cari}%")
-                      ->orWhere('email', 'like', "%{$cari}%")
-                      ->orWhere('no_ktp', 'like', "%{$cari}%")
-                      ->orWhere('no_rm', 'like', "%{$cari}%");
+                    $q->where('nama', $this->like(), "%{$cari}%")
+                      ->orWhere('email', $this->like(), "%{$cari}%")
+                      ->orWhere('no_ktp', $this->like(), "%{$cari}%")
+                      ->orWhere('no_rm', $this->like(), "%{$cari}%");
                 });
             })
             ->orderBy('nama');

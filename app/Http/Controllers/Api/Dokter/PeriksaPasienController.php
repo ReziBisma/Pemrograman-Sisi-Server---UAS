@@ -24,8 +24,8 @@ class PeriksaPasienController extends Controller
             })
             ->when($request->query('search'), function ($q, $cari) {
                 $q->where(function ($q) use ($cari) {
-                    $q->where('keluhan', 'like', "%{$cari}%")
-                      ->orWhereHas('pasien', fn ($p) => $p->where('nama', 'like', "%{$cari}%"));
+                    $q->where('keluhan', $this->like(), "%{$cari}%")
+                      ->orWhereHas('pasien', fn ($p) => $p->where('nama', $this->like(), "%{$cari}%"));
                 });
             })
             ->when($request->query('status') === 'belum', fn ($q) => $q->whereDoesntHave('periksas'))

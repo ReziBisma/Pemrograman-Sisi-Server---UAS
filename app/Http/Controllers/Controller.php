@@ -4,12 +4,17 @@ namespace App\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 abstract class Controller
 {
-    // Mengubah query menjadi respons daftar:
-    // - ?semua=1       -> seluruh data tanpa pagination (untuk dropdown)
-    // - ?per_page=N    -> N data per halaman (1 sampai 100, default 10)
+    // PostgreSQL memakai ILIKE (tidak membedakan huruf besar/kecil), database lain memakai LIKE
+    protected function like(): string
+    {
+        return DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
+    }
+
+    // ?semua=1 -> seluruh data tanpa pagination; ?per_page=N -> N data per halaman (1 sampai 100)
     protected function halaman(Request $request, Builder $query, string $resource)
     {
         if ($request->boolean('semua')) {

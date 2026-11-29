@@ -26,8 +26,8 @@ class RiwayatPasienController extends Controller
         $query = $this->query($request)
             ->when($request->query('search'), function ($q, $cari) {
                 $q->whereHas('daftarPoli', function ($d) use ($cari) {
-                    $d->where('keluhan', 'like', "%{$cari}%")
-                      ->orWhereHas('pasien', fn ($p) => $p->where('nama', 'like', "%{$cari}%"));
+                    $d->where('keluhan', $this->like(), "%{$cari}%")
+                      ->orWhereHas('pasien', fn ($p) => $p->where('nama', $this->like(), "%{$cari}%"));
                 });
             })
             ->when($request->query('dari'), fn ($q, $tgl) => $q->whereDate('tgl_periksa', '>=', $tgl))

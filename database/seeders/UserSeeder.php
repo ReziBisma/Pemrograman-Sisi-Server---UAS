@@ -18,19 +18,19 @@ class UserSeeder extends Seeder
             [
                 'nama' => 'Admin',
                 'email' => 'admin@gmail.com',
-                'password' => Hash::make('admin'),
+                'password' => Hash::make(env('SEED_PASSWORD', 'admin')),
                 'role' => 'admin'
             ],
             [
                 'nama' => 'Dokter',
                 'email' => 'dokter@gmail.com',
-                'password' => Hash::make('dokter'),
+                'password' => Hash::make(env('SEED_PASSWORD', 'dokter')),
                 'role' => 'dokter'
             ],
             [
                 'nama' => 'Pasien',
                 'email' => 'pasien@gmail.com',
-                'password' => Hash::make('pasien'),
+                'password' => Hash::make(env('SEED_PASSWORD', 'pasien')),
                 'role' => 'pasien'
             ]
         ];
