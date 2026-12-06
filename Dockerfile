@@ -25,7 +25,7 @@ RUN a2enmod rewrite headers \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
     && printf '<Directory ${APACHE_DOCUMENT_ROOT}>\n    AllowOverride All\n    Require all granted\n</Directory>\nServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-available/laravel.conf \
     && a2enconf laravel \
-    && printf '<IfModule mpm_prefork_module>\n    StartServers 2\n    MinSpareServers 2\n    MaxSpareServers 4\n    MaxRequestWorkers 10\n</IfModule>\n' > /etc/apache2/conf-available/mpm-kecil.conf \
+    && printf '<IfModule mpm_prefork_module>\n    StartServers 1\n    MinSpareServers 1\n    MaxSpareServers 2\n    MaxRequestWorkers 4\n</IfModule>\n' > /etc/apache2/conf-available/mpm-kecil.conf \
     && a2enconf mpm-kecil
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
@@ -46,4 +46,5 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts \
 COPY docker/start.sh /usr/local/bin/start.sh
 RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod +x /usr/local/bin/start.sh
 
+EXPOSE 80
 CMD ["start.sh"]
